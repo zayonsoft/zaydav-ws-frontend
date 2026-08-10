@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "ws://localhost:3500";
+
 export default function Chat() {
   type message = {
     text: string;
@@ -23,8 +25,8 @@ export default function Chat() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // socket = new WebSocket("wss://david-websocket-code.onrender.com");
-    const createdSocket = new WebSocket("ws://localhost:3500");
+    // const createdSocket = new WebSocket("wss://david-websocket-code.onrender.com");
+    const createdSocket = new WebSocket(SOCKET_URL);
 
     createdSocket.onopen = () => {
       console.log("Connected to WebSocket");
